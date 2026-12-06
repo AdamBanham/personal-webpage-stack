@@ -23,21 +23,20 @@ class TimelinePoint {
     }
 }
 
-const inductionTopDownPhotos = `induction_miner_top_down_step_0_prior_5.55.png,
+const inductionTopDownPhotos = `
+induction_miner_top_down_step_0_prior_5.55.png,
 induction_miner_top_down_step_1_prior_17.15.png,
 induction_miner_top_down_step_10_prior_13.04.png,
-induction_miner_top_down_step_11_prior_13.00.png,
-induction_miner_top_down_step_12_prior_12.67.png,
-induction_miner_top_down_step_13_prior_12.04.png,
-induction_miner_top_down_step_14_prior_11.66.png,
-induction_miner_top_down_step_15_prior_11.97.png,
-induction_miner_top_down_step_16_prior_11.65.png,
-induction_miner_top_down_step_17_prior_11.02.png,
+induction_miner_top_down_step_11_prior_12.64.png,
+induction_miner_top_down_step_12_prior_12.25.png,
+induction_miner_top_down_step_13_prior_12.21.png,
+induction_miner_top_down_step_14_prior_11.89.png,
+induction_miner_top_down_step_15_prior_11.28.png,
+induction_miner_top_down_step_16_prior_10.91.png,
+induction_miner_top_down_step_17_prior_11.52.png,
 induction_miner_top_down_step_18_prior_10.67.png,
-induction_miner_top_down_step_19_prior_10.60.png,
+induction_miner_top_down_step_19_prior_10.33.png,
 induction_miner_top_down_step_2_prior_16.37.png,
-induction_miner_top_down_step_20_prior_12.04.png,
-induction_miner_top_down_step_21_prior_20.28.png,
 induction_miner_top_down_step_3_prior_15.94.png,
 induction_miner_top_down_step_4_prior_15.52.png,
 induction_miner_top_down_step_5_prior_15.09.png,
@@ -281,8 +280,7 @@ a model with less states and edges.
 
 If we apply the implemented approach to the exemplar log: E = {fabcac; abcc; abcabcc; abcabcacg},
 we can see the progression of the iterative approach in the carousel below.
-Returning the reported HMM in figure 6 of the paper at step 19 but a further
-reduction is possible leading to step 20.
+Returning the reported HMM in figure 6 of the paper at step 19.
 `
 ).carousel(
     "The merging of states to induce a HMM for a workflow process.",

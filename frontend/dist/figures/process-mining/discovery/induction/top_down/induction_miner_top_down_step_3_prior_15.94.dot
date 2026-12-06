@@ -1,0 +1,54 @@
+digraph{
+	dpi=150;rankdir=LR;nodesep=2;ranksep=1;bgcolor=transparent;
+	edge[penwidth=4,fontsize=24,minlen=2,fontname="roboto"];
+	{
+		n0[shape=circle,style="rounded,filled",fillcolor="#f4f784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label=I,xlabel=<q<SUB>s</SUB>>];
+		n1[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>12</SUB>>];
+		n2[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="a",xlabel=<q<SUB>13</SUB>>];
+		n3[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="b",xlabel=<q<SUB>14</SUB>>];
+		n4[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>15</SUB>>];
+		n5[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>16</SUB>>];
+		n6[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="b",xlabel=<q<SUB>18</SUB>>];
+		n7[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>19</SUB>>];
+		n8[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="a",xlabel=<q<SUB>20</SUB>>];
+		n9[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="b",xlabel=<q<SUB>21</SUB>>];
+		n10[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>22</SUB>>];
+		n11[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="a",xlabel=<q<SUB>23</SUB>>];
+		n12[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>24</SUB>>];
+		n13[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>3</SUB>>];
+		n14[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="a",xlabel=<q<SUB>4</SUB>>];
+		n15[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>5</SUB>>];
+		n16[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="b",xlabel=<q<SUB>7</SUB>>];
+		n17[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>8</SUB>>];
+		n18[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>9</SUB>>];
+		n19[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="a",xlabel=<q<SUB>1</SUB>>];
+		n20[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="a",xlabel=<q<SUB>17</SUB>>];
+		n21[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="b",xlabel=<q<SUB>11</SUB>>];
+		n22[shape=doublecircle,style="rounded,filled",fillcolor="#f15951",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2", label=O,xlabel=<q<SUB>e</SUB>>];
+	}
+	n0 -> n20[arrowhead=normal,color="#263238",label=0.50];
+	n0 -> n19[arrowhead=normal,color="#263238",label=0.50];
+	n19 -> n21[arrowhead=normal,color="#263238",label=1.00];
+	n20 -> n16[arrowhead=normal,color="#263238",label=0.50];
+	n20 -> n6[arrowhead=normal,color="#263238",label=0.50];
+	n6 -> n7[arrowhead=normal,color="#263238",label=1.00];
+	n16 -> n17[arrowhead=normal,color="#263238",label=1.00];
+	n21 -> n13[arrowhead=normal,color="#263238",label=0.50];
+	n21 -> n1[arrowhead=normal,color="#263238",label=0.50];
+	n1 -> n2[arrowhead=normal,color="#263238",label=1.00];
+	n13 -> n14[arrowhead=normal,color="#263238",label=1.00];
+	n17 -> n18[arrowhead=normal,color="#263238",label=1.00];
+	n7 -> n8[arrowhead=normal,color="#263238",label=1.00];
+	n8 -> n9[arrowhead=normal,color="#263238",label=1.00];
+	n18 -> n22[arrowhead=normal,color="#263238",label=1.00];
+	n14 -> n15[arrowhead=normal,color="#263238",label=1.00];
+	n2 -> n3[arrowhead=normal,color="#263238",label=1.00];
+	n3 -> n4[arrowhead=normal,color="#263238",label=1.00];
+	n15 -> n22[arrowhead=normal,color="#263238",label=1.00];
+	n9 -> n10[arrowhead=normal,color="#263238",label=1.00];
+	n10 -> n11[arrowhead=normal,color="#263238",label=1.00];
+	n4 -> n5[arrowhead=normal,color="#263238",label=1.00];
+	n5 -> n22[arrowhead=normal,color="#263238",label=1.00];
+	n11 -> n12[arrowhead=normal,color="#263238",label=1.00];
+	n12 -> n22[arrowhead=normal,color="#263238",label=1.00];
+}
