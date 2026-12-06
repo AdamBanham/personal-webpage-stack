@@ -44,9 +44,6 @@
               prev : idx == (curr - 1),
               next : idx == (curr + 1)
             }"
-            :style="{
-              transform: 'translateX('+(0.3*(algos.length - idx)) +'px)'
-            }"
           >
             <h4> {{ info.year }} </h4>
             <h2
@@ -194,6 +191,13 @@
           <h4>
             {{ selectInfo.paper }}
           </h4>
+        </section>
+        <ArticleViewer
+          v-if="selectInfo.content"
+          :article="selectInfo.content"
+          embedded
+        />
+        <section v-else>
           <img
             :src="'/figures/process-mining/discovery/'+selectInfo.figure"
             :alt="selectInfo.title + ' discovery outcome.'"
@@ -238,6 +242,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import discCards from "./discovery-data/discoveryData.js"
+import ArticleViewer from "../blog/article/ArticleViewer.vue"
 import VCodeBlock from '@wdns/vue-code-block';
 
 const algos = discCards
@@ -405,27 +410,36 @@ $repeat: 5
           margin: 0px 15px 0px 15px
           border-radius: 15px
           padding: 15px
+          overflow: hidden
           transition: all .3s ease
 
           &:first-child
             @media (min-width: brk.$desktop-width)
-              margin-left: calc(((cont.$content-width-full * 0.9)/2) - 100px)
+              margin-left: calc(((cont.$content-width-full * 0.9)/2) - 100px + 3.75px)
 
             @media (max-width: calc(brk.$desktop-width - 1px)) and (min-width: brk.$tablet-width)
-              margin-left: calc(((cont.$content-width-medium * 0.9)/2) - 100px)
+              margin-left: calc(((cont.$content-width-medium * 0.9)/2) - 100px - 3.75px)
 
             @media (max-width: calc(brk.$tablet-width - 1px))
-              margin-left: calc(((cont.$content-width-small * 0.9)/2) - 115px)
+              margin-left: calc(((cont.$content-width-small * 0.9)/2) - 115px + 6.25px)
           
           h2 
               color: c.$green-9
               margin: 5px
+              font-size: 1.4em
+              overflow-wrap: anywhere
 
           h4 
               color: c.$light-grey
               margin: 2.5px
           p
               color: c.$light-grey
+              overflow-wrap: anywhere
+              display: -webkit-box
+              -webkit-box-orient: vertical
+              -webkit-line-clamp: 3
+              line-clamp: 3
+              overflow: hidden
 
           &.hide 
             opacity: 0
@@ -466,16 +480,16 @@ $repeat: 5
         align-content: center 
         text-align: center
 
-        section
+        > section
             margin-top: 15px
 
-        h1 
+        > section > h1
             color: c.$green-9
             margin: 2.5px
-        h3 
+        > section > h3
             margin: 5px
             color: c.$light-grey
-        h4
+        > section > h4
             margin: 5px
             font-size: 12px
             font-weight: lighter
@@ -484,7 +498,7 @@ $repeat: 5
             margin-right: auto
             color: c.$light-grey
 
-        img
+        > section > img
             width: 80%
             margin: 15px 0 0 0
             color: c.$black-blue
@@ -616,13 +630,13 @@ $repeat: 5
 
         &:first-child
           @media (min-width: brk.$desktop-width)
-            margin-left: calc(((cont.$content-width-full * 0.9)/2) - 100px - 15px + 100px - 1.5px)
+            margin-left: calc(((cont.$content-width-full * 0.9)/2) - 100px - 15px + 100px - 41.25px)
 
           @media (max-width: calc(brk.$desktop-width - 1px)) and (min-width: brk.$tablet-width)
-            margin-left: calc(((cont.$content-width-medium * 0.9)/2) - 100px - 22.5px + 100px - 1.5px)
+            margin-left: calc(((cont.$content-width-medium * 0.9)/2) - 100px - 22.5px + 100px - 41.25px)
 
           @media (max-width: calc(brk.$tablet-width - 1px))
-            margin-left: calc(((cont.$content-width-small * 0.9)/2) - 100px - 27px + 100px - 1.5px)
+            margin-left: calc(((cont.$content-width-small * 0.9)/2) - 100px - 27px + 100px - 41.75px)
 
         &:last-child
           margin-right: 200px

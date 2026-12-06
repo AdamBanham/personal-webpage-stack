@@ -1,7 +1,13 @@
 <template>
-  <div class="article-viewer">
+  <div
+    class="article-viewer"
+    :class="{ embedded }"
+  >
     <div class="content-bar">
-      <div class="bread-crumbs">
+      <div
+        v-if="!embedded"
+        class="bread-crumbs"
+      >
         <v-breadcrumbs :items="articleCrumbs">
           <template #prepend>
             <v-icon
@@ -178,8 +184,8 @@
                 :key="t"
                 :src="pic.src"
               >
-                <div class="d-flex fill-height align-center pa-4">
-                  <div>
+                <div class="d-flex fill-height align-start justify-end pa-4">
+                  <div class="carousel-title">
                     <h3 class="text-h3">
                       {{ pic.header }}
                     </h3>
@@ -229,12 +235,16 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import ArticleContent from "./content/allContent.js"
+import { ArticleStructure } from "./articleElement.js"
 import VCodeBlock from '@wdns/vue-code-block';
 
 const props = withDefaults(defineProps<{
   articleId?: string
+  article?: ArticleStructure
+  embedded?: boolean
 }>(), {
-  articleId: "dummy"
+  articleId: "dummy",
+  embedded: false
 })
 
 type Crumb = string | { title: string, disabled?: boolean, to?: string, link?: boolean }
@@ -242,7 +252,7 @@ type Crumb = string | { title: string, disabled?: boolean, to?: string, link?: b
 const dummy: Crumb[] = ["Article", "Article Title"]
 const contentDict = ArticleContent.contentDict
 
-const articleInfo = computed(() => contentDict[props.articleId])
+const articleInfo = computed(() => props.article ?? contentDict[props.articleId])
 
 const articleCrumbs = computed<Crumb[]>(() => {
   if (articleInfo.value == null) {
@@ -260,6 +270,14 @@ const articleCrumbs = computed<Crumb[]>(() => {
 @use "@/styles/coloursAnt.sass" as c
 
 .article-viewer
+  &.embedded > .content-bar
+    width: 100%
+    min-height: 0
+    padding: 0
+
+    > :first-child
+      margin-top: 0
+
   .content-bar
 
     h2
@@ -516,6 +534,11 @@ const articleCrumbs = computed<Crumb[]>(() => {
         border-radius: 15px
 
     .carousel
+
+      .carousel-title
+        text-align: right
+        // keep clear of the next/previous controls at the edges
+        margin-right: 48px
 
       .carousel-caption
         padding-top: 10px

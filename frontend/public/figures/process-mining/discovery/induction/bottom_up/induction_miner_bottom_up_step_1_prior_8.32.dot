@@ -1,0 +1,19 @@
+digraph{
+	dpi=150;rankdir=LR;nodesep=2;ranksep=1;bgcolor=transparent;
+	edge[penwidth=4,fontsize=24,minlen=2,fontname="roboto"];
+	{
+		n0[shape=circle,style="rounded,filled",fillcolor="#f4f784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label=I,xlabel=<q<SUB>s</SUB>>];
+		n1[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="a",xlabel=<q<SUB>1</SUB>>];
+		n2[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="b",xlabel=<q<SUB>2</SUB>>];
+		n3[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>3</SUB>>];
+		n4[shape=circle,style="rounded,filled",fillcolor="#81c784",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2",label="c",xlabel=<q<SUB>4</SUB>>];
+		n5[shape=doublecircle,style="rounded,filled",fillcolor="#f15951",width=2,penwidth=3,fontsize=36,fontname="roboto",margin="0, 0.2", label=O,xlabel=<q<SUB>e</SUB>>];
+	}
+	n0 -> n1[arrowhead=normal,color="#263238",label=1.00];
+	n1 -> n2[arrowhead=normal,color="#263238",label=0.75];
+	n1 -> n3[arrowhead=normal,color="#263238",label=0.25];
+	n3 -> n5[arrowhead=normal,color="#263238",label=1.00];
+	n2 -> n4[arrowhead=normal,color="#263238",label=1.00];
+	n4 -> n3[arrowhead=normal,color="#263238",label=0.33];
+	n4 -> n1[arrowhead=normal,color="#263238",label=0.67];
+}
